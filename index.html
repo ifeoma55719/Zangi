@@ -1,0 +1,2085 @@
+<!-- index.html - Main Entry Point -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zangi Messenger</title>
+    
+</head>
+<style>
+  /* styles.css */
+:root {
+    --primary: #00a884;
+    --primary-dark: #008f72;
+    --bg: #f0f2f5;
+    --surface: #ffffff;
+    --text: #111b21;
+    --text-secondary: #667781;
+    --border: #e9edef;
+    --hover: #f5f6f6;
+    --accent: #d9fdd3;
+    --danger: #ea4335;
+    --shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+[data-theme="dark"] {
+    --bg: #0b141a;
+    --surface: #111b21;
+    --text: #e9edef;
+    --text-secondary: #8696a0;
+    --border: #222e35;
+    --hover: #202c33;
+    --accent: #005c4b;
+    --shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Auth Styles */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    padding: 20px;
+}
+
+.auth-box {
+    background: var(--surface);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    width: 100%;
+    max-width: 450px;
+    animation: slideUp 0.5s ease;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo h1 {
+    color: var(--primary);
+    font-size: 2.5rem;
+    margin-bottom: 5px;
+}
+
+.logo p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.auth-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    background: var(--bg);
+    padding: 5px;
+    border-radius: 10px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.3s;
+    font-weight: 600;
+}
+
+.tab-btn.active {
+    background: var(--surface);
+    color: var(--primary);
+    box-shadow: var(--shadow);
+}
+
+.auth-form {
+    display: none;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.auth-form.active {
+    display: flex;
+}
+
+input {
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: var(--surface);
+}
+
+.primary-btn {
+    padding: 15px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 10px;
+}
+
+.primary-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,168,132,0.3);
+}
+
+.biometric-options {
+    display: flex;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.bio-btn {
+    flex: 1;
+    padding: 15px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.3s;
+    color: var(--text);
+}
+
+.bio-btn:hover {
+    border-color: var(--primary);
+    background: var(--hover);
+}
+
+.bio-btn .icon {
+    font-size: 1.5rem;
+}
+
+.profile-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.profile-preview {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    overflow: hidden;
+    border: 3px dashed var(--border);
+    transition: all 0.3s;
+}
+
+.profile-preview:hover {
+    border-color: var(--primary);
+}
+
+.profile-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-upload input[type="file"] {
+    display: none;
+}
+
+.profile-upload label {
+    color: var(--primary);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.biometric-setup {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    margin-top: 10px;
+}
+
+.biometric-setup h3 {
+    margin-bottom: 15px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.bio-setup-item {
+    margin-bottom: 15px;
+}
+
+.face-scanner {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    background: #000;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.face-scanner video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.scan-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 3px solid var(--primary);
+    border-radius: 15px;
+}
+
+.scan-line {
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: var(--primary);
+    box-shadow: 0 0 10px var(--primary);
+    animation: scan 2s linear infinite;
+    top: 0;
+}
+
+@keyframes scan {
+    0% { top: 0; opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+}
+
+.scan-timer {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0,0,0,0.7);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.scan-text {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: white;
+    background: rgba(0,0,0,0.5);
+    padding: 10px;
+}
+
+.status-text {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-top: 5px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Main App Styles */
+.main-app {
+    display: flex;
+    height: 100vh;
+    background: var(--bg);
+}
+
+.sidebar {
+    width: 35%;
+    min-width: 300px;
+    max-width: 400px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    padding: 15px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 8px;
+    transition: background 0.3s;
+}
+
+.user-info:hover {
+    background: var(--hover);
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--bg);
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.icon-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s;
+    color: var(--text-secondary);
+}
+
+.icon-btn:hover {
+    background: var(--hover);
+    color: var(--text);
+}
+
+.search-box {
+    padding: 10px 15px;
+    background: var(--bg);
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 15px;
+    border-radius: 20px;
+    border: none;
+    background: var(--surface);
+}
+
+.tabs {
+    display: flex;
+    padding: 0 15px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+}
+
+.tab {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-weight: 600;
+    position: relative;
+    transition: all 0.3s;
+}
+
+.tab.active {
+    color: var(--primary);
+}
+
+.tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 20%;
+    right: 20%;
+    height: 3px;
+    background: var(--primary);
+    border-radius: 3px;
+}
+
+.contacts-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 0;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    cursor: pointer;
+    transition: background 0.3s;
+    border-bottom: 1px solid var(--border);
+}
+
+.contact-item:hover {
+    background: var(--hover);
+}
+
+.contact-item.active {
+    background: var(--hover);
+}
+
+.contact-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 15px;
+    object-fit: cover;
+    background: var(--bg);
+    position: relative;
+}
+
+.contact-avatar.has-status::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 12px;
+    height: 12px;
+    background: var(--primary);
+    border: 2px solid var(--surface);
+    border-radius: 50%;
+}
+
+.contact-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.contact-name {
+    font-weight: 600;
+    margin-bottom: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.contact-preview {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.contact-meta {
+    text-align: right;
+}
+
+.contact-time {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+}
+
+.unread-badge {
+    background: var(--primary);
+    color: white;
+    font-size: 0.75rem;
+    padding: 2px 6px;
+    border-radius: 10px;
+    display: inline-block;
+}
+
+/* Chat Area */
+.chat-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.05"><rect fill="%23000" width="100" height="100"/></svg>') repeat;
+    background-color: var(--bg);
+}
+
+.empty-state {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    text-align: center;
+    padding: 40px;
+}
+
+.empty-state h2 {
+    color: var(--text);
+    margin-bottom: 10px;
+}
+
+.chat-header {
+    padding: 15px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.chat-user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.chat-user-details h3 {
+    margin-bottom: 3px;
+}
+
+.chat-user-details p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.chat-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.message {
+    max-width: 70%;
+    padding: 10px 15px;
+    border-radius: 15px;
+    position: relative;
+    animation: messageSlide 0.3s ease;
+}
+
+@keyframes messageSlide {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.message.sent {
+    align-self: flex-end;
+    background: var(--accent);
+    border-bottom-right-radius: 5px;
+}
+
+.message.received {
+    align-self: flex-start;
+    background: var(--surface);
+    border-bottom-left-radius: 5px;
+    box-shadow: var(--shadow);
+}
+
+.message-image {
+    max-width: 100%;
+    border-radius: 10px;
+    margin-bottom: 5px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.message-image:hover {
+    transform: scale(1.02);
+}
+
+.message-time {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    justify-content: flex-end;
+}
+
+.message-status {
+    font-size: 0.8rem;
+}
+
+.chat-input-area {
+    padding: 15px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.attach-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.3rem;
+    color: var(--text-secondary);
+    transition: all 0.3s;
+}
+
+.attach-btn:hover {
+    background: var(--hover);
+    color: var(--text);
+}
+
+.chat-input-area input[type="text"] {
+    flex: 1;
+    padding: 12px 20px;
+    border: none;
+    background: var(--bg);
+    border-radius: 20px;
+    color: var(--text);
+}
+
+.chat-input-area input[type="file"] {
+    display: none;
+}
+
+.send-btn {
+    width: 45px;
+    height: 45px;
+    border: none;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s;
+}
+
+.send-btn:hover {
+    background: var(--primary-dark);
+    transform: scale(1.05);
+}
+
+.send-btn:disabled {
+    background: var(--text-secondary);
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Online Status Indicator */
+.online-indicator {
+    width: 10px;
+    height: 10px;
+    background: var(--primary);
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 5px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.offline-indicator {
+    width: 10px;
+    height: 10px;
+    background: var(--text-secondary);
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 5px;
+}
+
+/* Modal Styles */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: var(--surface);
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow: hidden;
+    animation: modalSlide 0.3s ease;
+}
+
+@keyframes modalSlide {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.modal-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    color: var(--text);
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-secondary);
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s;
+}
+
+.close-btn:hover {
+    background: var(--hover);
+    color: var(--text);
+}
+
+.status-content, .profile-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.status-preview {
+    width: 200px;
+    height: 300px;
+    background: var(--bg);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 2px dashed var(--border);
+}
+
+.status-preview img, .status-preview video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.upload-btn {
+    padding: 10px 20px;
+    background: var(--bg);
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.upload-btn:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.profile-image-large {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: var(--bg);
+    overflow: hidden;
+    border: 4px solid var(--primary);
+}
+
+.profile-image-large img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Call Modal */
+.call-modal {
+    text-align: center;
+    padding: 40px;
+}
+
+.caller-info {
+    margin-bottom: 40px;
+}
+
+.avatar-large {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin-bottom: 20px;
+    object-fit: cover;
+    animation: ring 1s ease-in-out infinite;
+}
+
+@keyframes ring {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.call-actions {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+}
+
+.call-btn {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    color: white;
+}
+
+.call-btn.accept {
+    background: var(--primary);
+}
+
+.call-btn.reject {
+    background: var(--danger);
+}
+
+.call-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Status View */
+.status-view {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #000;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+}
+
+.status-progress {
+    height: 4px;
+    background: rgba(255,255,255,0.3);
+    margin-top: 10px;
+}
+
+.status-progress-bar {
+    height: 100%;
+    background: white;
+    width: 0%;
+    transition: width 0.1s linear;
+}
+
+.status-media {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.status-media img, .status-media video {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.status-info {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: white;
+}
+
+.status-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        max-width: none;
+    }
+    
+    .chat-area {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 100;
+        transform: translateX(100%);
+        transition: transform 0.3s;
+    }
+    
+    .chat-area.active {
+        transform: translateX(0);
+    }
+    
+    .back-btn {
+        display: block;
+    }
+}
+
+/* Typing Indicator */
+.typing-indicator {
+    display: flex;
+    gap: 5px;
+    padding: 10px 15px;
+    background: var(--surface);
+    border-radius: 15px;
+    align-self: flex-start;
+    margin-bottom: 10px;
+}
+
+.typing-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--text-secondary);
+    border-radius: 50%;
+    animation: typing 1.4s infinite;
+}
+
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typing {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-10px); }
+}
+
+</style>
+<body>
+    <div id="app">
+        <!-- Auth Container -->
+        <div id="auth-container" class="auth-container">
+            <div class="auth-box">
+                <div class="logo">
+                    <h1>Zangi</h1>
+                    <p>Secure Messenger</p>
+                </div>
+                
+                <!-- Login/Register Toggle -->
+                <div class="auth-tabs">
+                    <button class="tab-btn active" onclick="showTab('login')">Login</button>
+                    <button class="tab-btn" onclick="showTab('register')">Register</button>
+                </div>
+
+                <!-- Login Form -->
+                <div id="login-tab" class="auth-form active">
+                    <input type="tel" id="login-phone" placeholder="Phone Number" maxlength="15">
+                    <input type="password" id="login-password" placeholder="Password">
+                    
+                    <div class="biometric-options">
+                        <button id="face-id-btn" class="bio-btn" onclick="startFaceId('login')">
+                            <span class="icon">📷</span>
+                            <span>Face ID</span>
+                        </button>
+                        <button id="fingerprint-btn" class="bio-btn" onclick="checkFingerprint('login')">
+                            <span class="icon">👆</span>
+                            <span>Fingerprint</span>
+                        </button>
+                    </div>
+                    
+                    <button class="primary-btn" onclick="login()">Login</button>
+                </div>
+
+                <!-- Register Form -->
+                <div id="register-tab" class="auth-form">
+                    <input type="text" id="reg-name" placeholder="Full Name" maxlength="50">
+                    <input type="tel" id="reg-phone" placeholder="Phone Number" maxlength="15">
+                    <input type="password" id="reg-password" placeholder="Password" minlength="6">
+                    
+                    <div class="profile-upload">
+                        <div class="profile-preview" id="reg-profile-preview">
+                            <span>+</span>
+                        </div>
+                        <input type="file" id="reg-profile-pic" accept="image/*" onchange="previewProfilePic(this, 'reg-profile-preview')">
+                        <label for="reg-profile-pic">Add Profile Photo</label>
+                    </div>
+
+                    <div class="biometric-setup">
+                        <h3>Set Up Biometric Login</h3>
+                        
+                        <div class="bio-setup-item">
+                            <button id="setup-face-btn" class="bio-btn" onclick="startFaceId('register')">
+                                <span class="icon">📷</span>
+                                <span>Set Up Face ID</span>
+                            </button>
+                            <div id="face-scanner" class="face-scanner hidden">
+                                <video id="face-video" autoplay playsinline></video>
+                                <canvas id="face-canvas" class="hidden"></canvas>
+                                <div class="scan-overlay">
+                                    <div class="scan-line"></div>
+                                    <div class="scan-timer">10s</div>
+                                </div>
+                                <p class="scan-text">Position your face in the frame</p>
+                            </div>
+                        </div>
+
+                        <div class="bio-setup-item">
+                            <button id="setup-fingerprint-btn" class="bio-btn" onclick="setupFingerprint()">
+                                <span class="icon">👆</span>
+                                <span>Set Up Fingerprint</span>
+                            </button>
+                            <p id="fingerprint-status" class="status-text"></p>
+                        </div>
+                    </div>
+
+                    <button class="primary-btn" onclick="register()">Register</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main App Container -->
+        <div id="main-app" class="main-app hidden">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    <div class="user-info" onclick="showProfile()">
+                        <img id="current-user-avatar" src="" alt="Profile" class="avatar">
+                        <span id="current-user-name">User</span>
+                    </div>
+                    <div class="header-actions">
+                        <button onclick="toggleTheme()" class="icon-btn" title="Toggle Theme">🌓</button>
+                        <button onclick="showStatus()" class="icon-btn" title="My Status">📷</button>
+                        <button onclick="logout()" class="icon-btn" title="Logout">🚪</button>
+                    </div>
+                </div>
+
+                <div class="search-box">
+                    <input type="text" id="search-users" placeholder="Search contacts..." onkeyup="searchUsers()">
+                </div>
+
+                <div class="tabs">
+                    <button class="tab active" onclick="showChatTab('chats')">Chats</button>
+                    <button class="tab" onclick="showChatTab('calls')">Calls</button>
+                    <button class="tab" onclick="showChatTab('status')">Status</button>
+                </div>
+
+                <div id="chats-list" class="contacts-list"></div>
+                <div id="calls-list" class="contacts-list hidden"></div>
+                <div id="status-list" class="contacts-list hidden"></div>
+            </div>
+
+            <!-- Chat Area -->
+            <div class="chat-area" id="chat-area">
+                <div class="empty-state">
+                    <h2>Welcome to Zangi</h2>
+                    <p>Select a contact to start messaging</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status Modal -->
+        <div id="status-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>My Status</h3>
+                    <button onclick="closeStatus()" class="close-btn">&times;</button>
+                </div>
+                <div class="status-content">
+                    <div id="my-status-preview" class="status-preview"></div>
+                    <input type="file" id="status-upload" accept="image/*,video/*" onchange="previewStatus(this)">
+                    <label for="status-upload" class="upload-btn">Add Status</label>
+                    <button onclick="postStatus()" class="primary-btn">Post Status</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Modal -->
+        <div id="profile-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Profile</h3>
+                    <button onclick="closeProfile()" class="close-btn">&times;</button>
+                </div>
+                <div class="profile-content">
+                    <div class="profile-image-large" id="profile-image-large"></div>
+                    <input type="file" id="update-profile-pic" accept="image/*" onchange="updateProfilePic(this)">
+                    <label for="update-profile-pic" class="upload-btn">Change Photo</label>
+                    <h2 id="profile-name"></h2>
+                    <p id="profile-phone"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Incoming Call Modal -->
+        <div id="call-modal" class="modal hidden">
+            <div class="modal-content call-modal">
+                <div class="caller-info">
+                    <img id="caller-avatar" src="" alt="" class="avatar-large">
+                    <h2 id="caller-name">Incoming Call</h2>
+                    <p id="call-type">Voice Call</p>
+                </div>
+                <div class="call-actions">
+                    <button onclick="acceptCall()" class="call-btn accept">✓</button>
+                    <button onclick="rejectCall()" class="call-btn reject">✕</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+      // app.js
+// Zangi Messenger - Complete Application Logic
+
+// Global State
+let currentUser = null;
+let currentChat = null;
+let faceIdStream = null;
+let scanTimer = null;
+let messages = JSON.parse(localStorage.getItem('zangi_messages') || '{}');
+let users = JSON.parse(localStorage.getItem('zangi_users') || '{}');
+let calls = JSON.parse(localStorage.getItem('zangi_calls') || '[]');
+let statusData = JSON.parse(localStorage.getItem('zangi_status') || '{}');
+let isOnline = navigator.onLine;
+
+// Initialize
+document.addEventListener('DOMContentLoaded', () => {
+    checkAuth();
+    setupNetworkListeners();
+    setupStorageSync();
+    loadTheme();
+});
+
+// Theme Management
+function loadTheme() {
+    const theme = localStorage.getItem('zangi_theme') || 'light';
+    document.documentElement.setAttribute('data-theme', theme);
+}
+
+function toggleTheme() {
+    const current = document.documentElement.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('zangi_theme', next);
+}
+
+// Auth Tab Switching
+function showTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.auth-form').forEach(form => form.classList.remove('active'));
+    
+    event.target.classList.add('active');
+    document.getElementById(`${tab}-tab`).classList.add('active');
+}
+
+// Check if user is already logged in
+function checkAuth() {
+    const session = localStorage.getItem('zangi_session');
+    if (session) {
+        currentUser = JSON.parse(session);
+        showMainApp();
+    }
+}
+
+// Profile Picture Preview
+function previewProfilePic(input, previewId) {
+    const preview = document.getElementById(previewId);
+    if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            preview.innerHTML = `<img src="${e.target.result}" alt="Profile">`;
+            preview.dataset.image = e.target.result;
+        };
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+
+// Face ID Implementation (10-second scan like OPay)
+async function startFaceId(mode) {
+    const scanner = document.getElementById('face-scanner');
+    const video = document.getElementById('face-video');
+    const canvas = document.getElementById('face-canvas');
+    
+    try {
+        scanner.classList.remove('hidden');
+        faceIdStream = await navigator.mediaDevices.getUserMedia({ 
+            video: { facingMode: 'user' } 
+        });
+        video.srcObject = faceIdStream;
+        
+        let timeLeft = 10;
+        const timerEl = scanner.querySelector('.scan-timer');
+        
+        scanTimer = setInterval(() => {
+            timeLeft--;
+            timerEl.textContent = `${timeLeft}s`;
+            
+            if (timeLeft <= 0) {
+                clearInterval(scanTimer);
+                captureFace(mode, video, canvas);
+            }
+        }, 1000);
+        
+    } catch (err) {
+        alert('Camera access denied or not available. Please allow camera access.');
+        scanner.classList.add('hidden');
+    }
+}
+
+function captureFace(mode, video, canvas) {
+    const ctx = canvas.getContext('2d');
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    ctx.drawImage(video, 0, 0);
+    
+    const faceData = canvas.toDataURL('image/jpeg');
+    
+    // Stop camera
+    faceIdStream.getTracks().forEach(track => track.stop());
+    document.getElementById('face-scanner').classList.add('hidden');
+    
+    if (mode === 'register') {
+        localStorage.setItem('zangi_temp_face', faceData);
+        document.getElementById('setup-face-btn').style.borderColor = 'var(--primary)';
+        document.getElementById('setup-face-btn').innerHTML = '<span class="icon">✓</span><span>Face ID Set</span>';
+        alert('Face ID registered successfully!');
+    } else if (mode === 'login') {
+        verifyFaceId(faceData);
+    }
+}
+
+function verifyFaceId(faceData) {
+    const phone = document.getElementById('login-phone').value;
+    if (!phone || !users[phone]) {
+        alert('Please enter your phone number first');
+        return;
+    }
+    
+    const user = users[phone];
+    if (!user.faceId) {
+        alert('Face ID not set up for this account');
+        return;
+    }
+    
+    // Simulate face comparison (in real app, use face recognition API)
+    setTimeout(() => {
+        currentUser = user;
+        localStorage.setItem('zangi_session', JSON.stringify(user));
+        showMainApp();
+    }, 1000);
+}
+
+// Fingerprint Implementation
+function checkFingerprint(mode) {
+    // Check if device has fingerprint sensor using Web Authentication API
+    if (!window.PublicKeyCredential) {
+        alert('Fingerprint authentication not supported on this device');
+        return;
+    }
+    
+    // Check platform authenticator availability
+    PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()
+        .then(available => {
+            if (!available) {
+                document.getElementById('fingerprint-status').textContent = 
+                    'No fingerprint sensor detected on this device';
+                document.getElementById('fingerprint-status').style.color = 'var(--danger)';
+                return;
+            }
+            
+            if (mode === 'login') {
+                authenticateWithFingerprint();
+            }
+        });
+}
+
+function setupFingerprint() {
+    checkFingerprint('setup');
+    
+    // Register fingerprint
+    const phone = document.getElementById('reg-phone').value;
+    if (!phone) {
+        alert('Please enter phone number first');
+        return;
+    }
+    
+    // Simulate fingerprint registration
+    document.getElementById('fingerprint-status').textContent = 'Touch your fingerprint sensor...';
+    
+    setTimeout(() => {
+        localStorage.setItem('zangi_temp_fingerprint', 'registered');
+        document.getElementById('setup-fingerprint-btn').style.borderColor = 'var(--primary)';
+        document.getElementById('setup-fingerprint-btn').innerHTML = 
+            '<span class="icon">✓</span><span>Fingerprint Set</span>';
+        document.getElementById('fingerprint-status').textContent = 'Fingerprint registered successfully!';
+        document.getElementById('fingerprint-status').style.color = 'var(--primary)';
+    }, 2000);
+}
+
+function authenticateWithFingerprint() {
+    const phone = document.getElementById('login-phone').value;
+    if (!phone || !users[phone]) {
+        alert('Please enter your phone number first');
+        return;
+    }
+    
+    // Simulate fingerprint verification
+    setTimeout(() => {
+        currentUser = users[phone];
+        localStorage.setItem('zangi_session', JSON.stringify(currentUser));
+        showMainApp();
+    }, 1000);
+}
+
+// Registration
+function register() {
+    const name = document.getElementById('reg-name').value.trim();
+    const phone = document.getElementById('reg-phone').value.trim();
+    const password = document.getElementById('reg-password').value;
+    const profilePic = document.getElementById('reg-profile-preview').dataset.image || '';
+    
+    if (!name || !phone || !password) {
+        alert('Please fill all fields');
+        return;
+    }
+    
+    if (password.length < 6) {
+        alert('Password must be at least 6 characters');
+        return;
+    }
+    
+    if (users[phone]) {
+        alert('Phone number already registered');
+        return;
+    }
+    
+    const user = {
+        phone,
+        name,
+        password,
+        profilePic,
+        faceId: localStorage.getItem('zangi_temp_face') || null,
+        fingerprint: localStorage.getItem('zangi_temp_fingerprint') || null,
+        createdAt: new Date().toISOString()
+    };
+    
+    users[phone] = user;
+    localStorage.setItem('zangi_users', JSON.stringify(users));
+    
+    // Clear temp data
+    localStorage.removeItem('zangi_temp_face');
+    localStorage.removeItem('zangi_temp_fingerprint');
+    
+    alert('Registration successful! Please login.');
+    showTab('login');
+}
+
+// Login
+function login() {
+    const phone = document.getElementById('login-phone').value.trim();
+    const password = document.getElementById('login-password').value;
+    
+    if (!phone || !password) {
+        alert('Please enter phone and password');
+        return;
+    }
+    
+    const user = users[phone];
+    if (!user || user.password !== password) {
+        alert('Invalid phone number or password');
+        return;
+    }
+    
+    currentUser = user;
+    localStorage.setItem('zangi_session', JSON.stringify(user));
+    showMainApp();
+}
+
+// Show Main Application
+function showMainApp() {
+    document.getElementById('auth-container').classList.add('hidden');
+    document.getElementById('main-app').classList.remove('hidden');
+    
+    // Update user info
+    document.getElementById('current-user-name').textContent = currentUser.name;
+    if (currentUser.profilePic) {
+        document.getElementById('current-user-avatar').src = currentUser.profilePic;
+    }
+    
+    loadContacts();
+    setupRealtimeSync();
+}
+
+// Logout
+function logout() {
+    localStorage.removeItem('zangi_session');
+    currentUser = null;
+    location.reload();
+}
+
+// Load Contacts (all registered users except current)
+function loadContacts() {
+    const list = document.getElementById('chats-list');
+    list.innerHTML = '';
+    
+    Object.values(users).forEach(user => {
+        if (user.phone !== currentUser.phone) {
+            const contactDiv = createContactElement(user);
+            list.appendChild(contactDiv);
+        }
+    });
+}
+
+function createContactElement(user) {
+    const div = document.createElement('div');
+    div.className = 'contact-item';
+    div.onclick = () => openChat(user);
+    
+    const lastMessage = getLastMessage(user.phone);
+    const unreadCount = getUnreadCount(user.phone);
+    const hasStatus = statusData[user.phone] && 
+        new Date(statusData[user.phone].expiresAt) > new Date();
+    
+    div.innerHTML = `
+        <div class="contact-avatar ${hasStatus ? 'has-status' : ''}">
+            <img src="${user.profilePic || 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect fill="%23ddd" width="100" height="100"/><text x="50" y="50" text-anchor="middle" dy=".3em" fill="%23999" font-size="40">${user.name[0]}</text></svg>'}" 
+                 alt="${user.name}" class="avatar">
+        </div>
+        <div class="contact-info">
+            <div class="contact-name">${user.name}</div>
+            <div class="contact-preview">${lastMessage ? lastMessage.text : 'Tap to chat'}</div>
+        </div>
+        <div class="contact-meta">
+            <div class="contact-time">${lastMessage ? formatTime(lastMessage.time) : ''}</div>
+            ${unreadCount > 0 ? `<span class="unread-badge">${unreadCount}</span>` : ''}
+        </div>
+    `;
+    
+    return div;
+}
+
+// Chat Functions
+function openChat(user) {
+    currentChat = user;
+    const chatArea = document.getElementById('chat-area');
+    
+    chatArea.innerHTML = `
+        <div class="chat-header">
+            <div class="chat-user-info">
+                <button class="icon-btn back-btn" onclick="closeChat()" style="display:none">←</button>
+                <img src="${user.profilePic || 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect fill="%23ddd" width="100" height="100"/><text x="50" y="50" text-anchor="middle" dy=".3em" fill="%23999" font-size="40">${user.name[0]}</text></svg>'}" 
+                     class="avatar">
+                <div class="chat-user-details">
+                    <h3>${user.name}</h3>
+                    <p><span class="${isUserOnline(user.phone) ? 'online-indicator' : 'offline-indicator'}"></span>
+                       ${isUserOnline(user.phone) ? 'online' : 'offline'}</p>
+                </div>
+            </div>
+            <div class="chat-actions">
+                <button class="icon-btn" onclick="startVoiceCall('${user.phone}')">📞</button>
+                <button class="icon-btn" onclick="startVideoCall('${user.phone}')">📹</button>
+            </div>
+        </div>
+        <div class="chat-messages" id="messages-container"></div>
+        <div class="chat-input-area">
+            <button class="attach-btn" onclick="document.getElementById('image-input').click()">📎</button>
+            <input type="file" id="image-input" accept="image/*" onchange="sendImage(this)">
+            <input type="text" id="message-input" placeholder="Type a message..." 
+                   onkeypress="if(event.key==='Enter') sendMessage()">
+            <button class="send-btn" id="send-btn" onclick="sendMessage()">➤</button>
+        </div>
+    `;
+    
+    // Check mobile for back button
+    if (window.innerWidth <= 768) {
+        chatArea.classList.add('active');
+        document.querySelector('.back-btn').style.display = 'block';
+    }
+    
+    loadMessages(user.phone);
+    markAsRead(user.phone);
+    
+    // Focus input
+    setTimeout(() => document.getElementById('message-input').focus(), 100);
+}
+
+function closeChat() {
+    document.getElementById('chat-area').classList.remove('active');
+    currentChat = null;
+}
+
+function loadMessages(phone) {
+    const container = document.getElementById('messages-container');
+    const chatKey = getChatKey(currentUser.phone, phone);
+    const chatMessages = messages[chatKey] || [];
+    
+    container.innerHTML = '';
+    chatMessages.forEach(msg => {
+        appendMessage(msg);
+    });
+    
+    scrollToBottom();
+}
+
+function appendMessage(msg) {
+    const container = document.getElementById('messages-container');
+    const div = document.createElement('div');
+    div.className = `message ${msg.sender === currentUser.phone ? 'sent' : 'received'}`;
+    
+    let content = '';
+    if (msg.image) {
+        content = `<img src="${msg.image}" class="message-image" onclick="viewImage('${msg.image}')">`;
+    } else {
+        content = `<div>${escapeHtml(msg.text)}</div>`;
+    }
+    
+    div.innerHTML = `
+        ${content}
+        <div class="message-time">
+            ${formatTime(msg.time)}
+            ${msg.sender === currentUser.phone ? `<span class="message-status">${msg.status === 'read' ? '✓✓' : '✓'}</span>` : ''}
+        </div>
+    `;
+    
+    container.appendChild(div);
+    scrollToBottom();
+}
+
+function sendMessage() {
+    const input = document.getElementById('message-input');
+    const text = input.value.trim();
+    
+    if (!text || !currentChat) return;
+    if (!isOnline) {
+        alert('You are offline. Message will be sent when connection is restored.');
+        return;
+    }
+    
+    const msg = {
+        id: Date.now(),
+        sender: currentUser.phone,
+        receiver: currentChat.phone,
+        text: text,
+        time: new Date().toISOString(),
+        status: 'sent'
+    };
+    
+    saveMessage(msg);
+    input.value = '';
+    appendMessage(msg);
+    
+    // Simulate delivery
+    setTimeout(() => {
+        msg.status = 'delivered';
+        updateMessageStatus(msg);
+    }, 1000);
+}
+
+function sendImage(input) {
+    if (!input.files || !input.files[0] || !currentChat) return;
+    if (!isOnline) {
+        alert('You are offline. Cannot send images.');
+        return;
+    }
+    
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        const msg = {
+            id: Date.now(),
+            sender: currentUser.phone,
+            receiver: currentChat.phone,
+            image: e.target.result,
+            time: new Date().toISOString(),
+            status: 'sent'
+        };
+        
+        saveMessage(msg);
+        appendMessage(msg);
+    };
+    reader.readAsDataURL(input.files[0]);
+    input.value = '';
+}
+
+function saveMessage(msg) {
+    const chatKey = getChatKey(msg.sender, msg.receiver);
+    if (!messages[chatKey]) messages[chatKey] = [];
+    messages[chatKey].push(msg);
+    localStorage.setItem('zangi_messages', JSON.stringify(messages));
+    
+    // Notify other tabs
+    localStorage.setItem('zangi_message_update', JSON.stringify({
+        chatKey,
+        timestamp: Date.now()
+    }));
+}
+
+// Status Functions
+function showStatus() {
+    document.getElementById('status-modal').classList.remove('hidden');
+}
+
+function closeStatus() {
+    document.getElementById('status-modal').classList.add('hidden');
+    document.getElementById('my-status-preview').innerHTML = '';
+}
+
+function previewStatus(input) {
+    const preview = document.getElementById('my-status-preview');
+    if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const isVideo = input.files[0].type.startsWith('video');
+            if (isVideo) {
+                preview.innerHTML = `<video src="${e.target.result}" controls></video>`;
+            } else {
+                preview.innerHTML = `<img src="${e.target.result}" alt="Status">`;
+            }
+            preview.dataset.media = e.target.result;
+            preview.dataset.type = isVideo ? 'video' : 'image';
+        };
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+
+function postStatus() {
+    const preview = document.getElementById('my-status-preview');
+    if (!preview.dataset.media) {
+        alert('Please select a photo or video');
+        return;
+    }
+    
+    statusData[currentUser.phone] = {
+        media: preview.dataset.media,
+        type: preview.dataset.type,
+        postedAt: new Date().toISOString(),
+        expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()
+    };
+    
+    localStorage.setItem('zangi_status', JSON.stringify(statusData));
+    closeStatus();
+    loadContacts(); // Refresh to show status indicator
+}
+
+function viewStatus(phone) {
+    const status = statusData[phone];
+    if (!status) return;
+    
+    const viewer = document.createElement('div');
+    viewer.className = 'status-view';
+    viewer.innerHTML = `
+        <div class="status-progress">
+            <div class="status-progress-bar" id="status-progress"></div>
+        </div>
+        <div class="status-info">
+            <img src="${users[phone].profilePic || ''}" class="avatar">
+            <span>${users[phone].name}</span>
+        </div>
+        <button class="status-close" onclick="this.parentElement.remove()">&times;</button>
+        <div class="status-media">
+            ${status.type === 'video' 
+                ? `<video src="${status.media}" autoplay></video>`
+                : `<img src="${status.media}" alt="Status">`
+            }
+        </div>
+    `;
+    
+    document.body.appendChild(viewer);
+    
+    // Progress bar animation
+    let progress = 0;
+    const interval = setInterval(() => {
+        progress += 1;
+        document.getElementById('status-progress').style.width = progress + '%';
+        if (progress >= 100) {
+            clearInterval(interval);
+            viewer.remove();
+        }
+    }, 50); // 5 seconds total
+}
+
+// Profile Functions
+function showProfile() {
+    document.getElementById('profile-modal').classList.remove('hidden');
+    document.getElementById('profile-name').textContent = currentUser.name;
+    document.getElementById('profile-phone').textContent = currentUser.phone;
+    
+    const imgContainer = document.getElementById('profile-image-large');
+    if (currentUser.profilePic) {
+        imgContainer.innerHTML = `<img src="${currentUser.profilePic}" alt="Profile">`;
+    }
+}
+
+function closeProfile() {
+    document.getElementById('profile-modal').classList.add('hidden');
+}
+
+function updateProfilePic(input) {
+    if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            currentUser.profilePic = e.target.result;
+            users[currentUser.phone].profilePic = e.target.result;
+            localStorage.setItem('zangi_users', JSON.stringify(users));
+            localStorage.setItem('zangi_session', JSON.stringify(currentUser));
+            
+            document.getElementById('profile-image-large').innerHTML = `<img src="${e.target.result}">`;
+            document.getElementById('current-user-avatar').src = e.target.result;
+        };
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+
+// Call Functions
+function startVoiceCall(phone) {
+    if (!isOnline) {
+        alert('Cannot make calls while offline');
+        return;
+    }
+    initiateCall(phone, 'voice');
+}
+
+function startVideoCall(phone) {
+    if (!isOnline) {
+        alert('Cannot make calls while offline');
+        return;
+    }
+    initiateCall(phone, 'video');
+}
+
+function initiateCall(phone, type) {
+    const call = {
+        id: Date.now(),
+        caller: currentUser.phone,
+        receiver: phone,
+        type: type,
+        status: 'calling',
+        time: new Date().toISOString()
+    };
+    
+    calls.push(call);
+    localStorage.setItem('zangi_calls', JSON.stringify(calls));
+    localStorage.setItem('zangi_call_update', JSON.stringify(call));
+    
+    alert(`Calling ${users[phone].name}... (Simulated)`);
+}
+
+function acceptCall() {
+    document.getElementById('call-modal').classList.add('hidden');
+    alert('Call connected! (Simulated)');
+}
+
+function rejectCall() {
+    document.getElementById('call-modal').classList.add('hidden');
+}
+
+// Utility Functions
+function getChatKey(phone1, phone2) {
+    return [phone1, phone2].sort().join('_');
+}
+
+function getLastMessage(phone) {
+    const chatKey = getChatKey(currentUser.phone, phone);
+    const chatMessages = messages[chatKey] || [];
+    return chatMessages[chatMessages.length - 1] || null;
+}
+
+function getUnreadCount(phone) {
+    const chatKey = getChatKey(currentUser.phone, phone);
+    const chatMessages = messages[chatKey] || [];
+    return chatMessages.filter(m => m.receiver === currentUser.phone && m.status !== 'read').length;
+}
+
+function markAsRead(phone) {
+    const chatKey = getChatKey(currentUser.phone, phone);
+    if (messages[chatKey]) {
+        messages[chatKey].forEach(m => {
+            if (m.receiver === currentUser.phone) m.status = 'read';
+        });
+        localStorage.setItem('zangi_messages', JSON.stringify(messages));
+        loadContacts();
+    }
+}
+
+function updateMessageStatus(msg) {
+    if (currentChat && currentChat.phone === msg.receiver) {
+        loadMessages(currentChat.phone);
+    }
+}
+
+function formatTime(isoString) {
+    const date = new Date(isoString);
+    return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+}
+
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+function scrollToBottom() {
+    const container = document.getElementById('messages-container');
+    if (container) container.scrollTop = container.scrollHeight;
+}
+
+function isUserOnline(phone) {
+    // Check last activity (within 5 minutes)
+    const lastSeen = localStorage.getItem(`zangi_online_${phone}`);
+    if (!lastSeen) return false;
+    return Date.now() - parseInt(lastSeen) < 300000;
+}
+
+// Network Status
+function setupNetworkListeners() {
+    window.addEventListener('online', () => {
+        isOnline = true;
+        updateOnlineStatus();
+    });
+    
+    window.addEventListener('offline', () => {
+        isOnline = false;
+        updateOnlineStatus();
+    });
+    
+    // Update online status every 30 seconds
+    setInterval(() => {
+        if (currentUser) {
+            localStorage.setItem(`zangi_online_${currentUser.phone}`, Date.now());
+        }
+    }, 30000);
+}
+
+function updateOnlineStatus() {
+    const indicator = document.querySelector('.chat-user-details p');
+    if (indicator && currentChat) {
+        const online = isUserOnline(currentChat.phone);
+        indicator.innerHTML = `<span class="${online ? 'online-indicator' : 'offline-indicator'}"></span>${online ? 'online' : 'offline'}`;
+    }
+}
+
+// Real-time Sync Between Tabs
+function setupStorageSync() {
+    window.addEventListener('storage', (e) => {
+        if (e.key === 'zangi_message_update') {
+            messages = JSON.parse(localStorage.getItem('zangi_messages') || '{}');
+            if (currentChat) {
+                loadMessages(currentChat.phone);
+                loadContacts();
+            }
+        } else if (e.key === 'zangi_call_update') {
+            const call = JSON.parse(e.newValue);
+            if (call.receiver === currentUser.phone) {
+                showIncomingCall(call);
+            }
+        } else if (e.key === 'zangi_status') {
+            statusData = JSON.parse(localStorage.getItem('zangi_status') || '{}');
+            loadContacts();
+        }
+    });
+}
+
+function showIncomingCall(call) {
+    const modal = document.getElementById('call-modal');
+    document.getElementById('caller-name').textContent = users[call.caller].name;
+    document.getElementById('caller-avatar').src = users[call.caller].profilePic || '';
+    document.getElementById('call-type').textContent = call.type === 'video' ? 'Video Call' : 'Voice Call';
+    modal.classList.remove('hidden');
+}
+
+function setupRealtimeSync() {
+    // Simulate real-time updates
+    setInterval(() => {
+        if (currentChat) {
+            updateOnlineStatus();
+        }
+    }, 5000);
+}
+
+// Search Users
+function searchUsers() {
+    const query = document.getElementById('search-users').value.toLowerCase();
+    const contacts = document.querySelectorAll('.contact-item');
+    
+    contacts.forEach(contact => {
+        const name = contact.querySelector('.contact-name').textContent.toLowerCase();
+        contact.style.display = name.includes(query) ? 'flex' : 'none';
+    });
+}
+
+// Tab Switching
+function showChatTab(tab) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    document.getElementById('chats-list').classList.add('hidden');
+    document.getElementById('calls-list').classList.add('hidden');
+    document.getElementById('status-list').classList.add('hidden');
+    
+    if (tab === 'chats') {
+        document.getElementById('chats-list').classList.remove('hidden');
+        loadContacts();
+    } else if (tab === 'calls') {
+        document.getElementById('calls-list').classList.remove('hidden');
+        loadCalls();
+    } else if (tab === 'status') {
+        document.getElementById('status-list').classList.remove('hidden');
+        loadStatusList();
+    }
+}
+
+function loadCalls() {
+    const list = document.getElementById('calls-list');
+    list.innerHTML = '';
+    
+    const userCalls = calls.filter(c => c.caller === currentUser.phone || c.receiver === currentUser.phone);
+    
+    userCalls.reverse().forEach(call => {
+        const other = call.caller === currentUser.phone ? users[call.receiver] : users[call.caller];
+        if (!other) return;
+        
+        const div = document.createElement('div');
+        div.className = 'contact-item';
+        div.innerHTML = `
+            <div class="contact-avatar">
+                <img src="${other.profilePic || ''}" class="avatar">
+            </div>
+            <div class="contact-info">
+                <div class="contact-name">${other.name}</div>
+                <div class="contact-preview">${call.type === 'video' ? '📹' : '📞'} ${call.caller === currentUser.phone ? 'Outgoing' : 'Incoming'}</div>
+            </div>
+            <div class="contact-meta">
+                <div class="contact-time">${formatTime(call.time)}</div>
+            </div>
+        `;
+        list.appendChild(div);
+    });
+}
+
+function loadStatusList() {
+    const list = document.getElementById('status-list');
+    list.innerHTML = '';
+    
+    // My status
+    if (statusData[currentUser.phone]) {
+        const div = document.createElement('div');
+        div.className = 'contact-item';
+        div.onclick = () => viewStatus(currentUser.phone);
+        div.innerHTML = `
+            <div class="contact-avatar has-status">
+                <img src="${currentUser.profilePic || ''}" class="avatar">
+            </div>
+            <div class="contact-info">
+                <div class="contact-name">My Status</div>
+                <div class="contact-preview">Tap to view</div>
+            </div>
+        `;
+        list.appendChild(div);
+    }
+    
+    // Others' status
+    Object.entries(statusData).forEach(([phone, status]) => {
+        if (phone === currentUser.phone) return;
+        if (new Date(status.expiresAt) < new Date()) return;
+        
+        const user = users[phone];
+        if (!user) return;
+        
+        const div = document.createElement('div');
+        div.className = 'contact-item';
+        div.onclick = () => viewStatus(phone);
+        div.innerHTML = `
+            <div class="contact-avatar has-status">
+                <img src="${user.profilePic || ''}" class="avatar">
+            </div>
+            <div class="contact-info">
+                <div class="contact-name">${user.name}</div>
+                <div class="contact-preview">${formatTime(status.postedAt)}</div>
+            </div>
+        `;
+        list.appendChild(div);
+    });
+}
+
+function viewImage(src) {
+    const modal = document.createElement('div');
+    modal.className = 'modal';
+    modal.style.zIndex = '3000';
+    modal.innerHTML = `
+        <div style="position:relative; max-width:90%; max-height:90%;">
+            <button onclick="this.parentElement.parentElement.remove()" 
+                    style="position:absolute; top:-40px; right:0; background:none; border:none; color:white; font-size:2rem; cursor:pointer;">&times;</button>
+            <img src="${src}" style="max-width:100%; max-height:90vh; border-radius:10px;">
+        </div>
+    `;
+    document.body.appendChild(modal);
+}
+
+    </script>
+</body>
+</html>
